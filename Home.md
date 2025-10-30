@@ -1,3 +1,76 @@
+我来帮您生成这个 Spec Coding 流程图的 Mermaid 代码：
+
+```mermaid
+flowchart TD
+    Start([🌍 开始]) --> A1[🤔 理解需求<br/>做什么？为什么做？]
+    
+    A1 --> B1[📋 编写功能规范<br/>输入、输出、边界条件]
+    B1 --> B2[🔧 设计技术方案<br/>架构、接口、数据结构]
+    B2 --> Decision1{规范完善?}
+    Decision1 -->|否| B1
+    Decision1 -->|是| C1[💻 按规范编码<br/>严格遵循设计文档]
+    
+    C1 --> C2[🧪 编写测试<br/>验证各个功能点]
+    C2 --> Decision2{测试通过?}
+    Decision2 -->|否| C1
+    Decision2 -->|是| D1[📝 更新文档<br/>同步最新实现]
+    
+    D1 --> End([✅ 完成])
+    
+    style Start fill:#4A90E2,stroke:#2E5C8A,color:#fff
+    style A1 fill:#4A90E2,stroke:#2E5C8A,color:#fff
+    style B1 fill:#4A90E2,stroke:#2E5C8A,color:#fff
+    style B2 fill:#4A90E2,stroke:#2E5C8A,color:#fff
+    style C1 fill:#4CAF50,stroke:#2E7D32,color:#fff
+    style C2 fill:#4CAF50,stroke:#2E7D32,color:#fff
+    style D1 fill:#4CAF50,stroke:#2E7D32,color:#fff
+    style Decision1 fill:#F44336,stroke:#C62828,color:#fff
+    style Decision2 fill:#F44336,stroke:#C62828,color:#fff
+    style End fill:#4CAF50,stroke:#2E7D32,color:#fff
+    
+    classDef phaseLabel fill:#F5F5F5,stroke:#999,stroke-width:2px,stroke-dasharray: 5 5
+```
+
+**如果您需要添加到文档中，还可以附上优势说明：**
+
+```markdown
+## Spec Coding 工作流程
+
+### 流程图
+
+[上面的 mermaid 代码]
+
+### Spec Coding 优势
+
+✅ **思路清晰，不走弯路**  
+✅ **质量更高，bug更少**  
+✅ **团队协作更顺畅**  
+✅ **维护成本更低**  
+✅ **可追溯和可重现**  
+✅ **降低项目风险**  
+✅ **提升开发效率**
+
+### 流程说明
+
+**🟣 需求分析阶段**
+- 理解业务需求和目标
+
+**🟡 规范设计阶段**
+- 编写详细的功能规范
+- 设计技术实现方案
+- 确保规范完整性
+
+**⬛ 开发实现阶段**
+- 严格按照规范编码
+- 编写测试用例
+
+**✅ 验证测试阶段**
+- 运行测试验证功能
+- 更新文档同步实现
+```
+
+这个 Mermaid 流程图可以直接在支持 Mermaid 的 Markdown 编辑器中渲染显示。需要我将其添加到您的产品介绍文档中吗？
+
 
 ```mermaid
 flowchart TD
