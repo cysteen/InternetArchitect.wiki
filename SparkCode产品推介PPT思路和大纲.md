@@ -291,7 +291,7 @@
 **内容要点**：
 - **问题**：无法量化团队AI工具使用效果
 - **方案介绍**：团队编码助手通过MCP协议静默收集不同AI工具的效能关键数据，无侵入式采集，统一多工具数据采集，实现团队效能可视化分析
-- **流程图**：数据采集 → 统一统计 → 效能分析 → 可视化展示
+- **方案架构**：数据采集 → 统一统计 → 效能分析 → 可视化展示
 - **成果展示**：ROI可量化，投入产出透明
 
 **详细内容**：
@@ -360,7 +360,7 @@ flowchart TD
 - **数据支撑决策**：支持Excel和CSV格式导出，便于汇报和分析
 
 **视觉元素**：
-- 流程图：展示从数据采集到可视化展示的完整流程
+- 方案架构图：展示从数据采集到可视化展示的完整架构
 - 成果数据：ROI提升百分比、效率提升数据等关键指标
 
 **话术建议**：
@@ -378,7 +378,7 @@ flowchart TD
 **内容要点**：
 - **问题**：代码质量依赖个人水平，缺乏统一标准
 - **方案介绍**：团队编码助手通过Spec驱动开发模式，规范先行确保需求理解一致；团队编码规范自动注入本地工具实时约束和检查，实时帮您把关，让每一行代码都靠谱，质量有保障。
-- **流程图**：规范制定 → 规范注入 → 开发实施
+- **方案架构**：规范制定 → 规范注入 → 开发实施
 - **成果展示**：返工率降低50%+，规范符合率≥95%
 
 **详细内容**：
@@ -387,50 +387,58 @@ flowchart TD
 - **Spec驱动开发（SDD）**：基于OpenSpec规范的标准化开发流程，工作流为规划（proposal）→ 实施（apply）→ 归档（archive），在编写代码前，开发者与AI达成清晰一致的理解，规范先行确保需求理解一致
 - **编码规范库**：团队共享的编码规范库，支持版本管理，规范自动注入到本地工具，实时约束和检查，支持前端、后端、架构、系统开发等多种规范类型，实时帮您把关，让每一行代码都靠谱，质量有保障
 
-**二、流程图**：
+**二、方案架构**：
 
 ```mermaid
 flowchart TD
-    A[规范制定] --> B[团队编码规范库<br/>版本管理]
+    subgraph 规范管理层["规范管理层"]
+        A[规范制定]
+        B[团队编码规范库<br/>版本管理]
+        A --> B
+        B --> B1[前端规范]
+        B --> B2[后端规范]
+        B --> B3[架构规范]
+        B --> B4[系统开发规范]
+    end
     
-    B --> B1[前端规范]
-    B --> B2[后端规范]
-    B --> B3[架构规范]
-    B --> B4[系统开发规范]
+    subgraph 规范注入层["规范注入层"]
+        C[规范自动注入]
+        B1 --> C
+        B2 --> C
+        B3 --> C
+        B4 --> C
+        C --> D1[Cursor]
+        C --> D2[iFlyCode]
+        C --> D3[其他工具]
+    end
     
-    B1 --> C[规范注入]
-    B2 --> C
-    B3 --> C
-    B4 --> C
+    subgraph 开发实施层["开发实施层"]
+        E[开发实施]
+        D1 --> E
+        D2 --> E
+        D3 --> E
+        E --> E1[Spec驱动开发<br/>规划 → 实施 → 归档]
+        E --> E2[实时规范检查]
+    end
     
-    C --> D[自动注入到本地工具]
+    subgraph 质量保障层["质量保障层"]
+        F[代码质量保障]
+        E1 --> F
+        E2 --> F
+        F --> G1[返工率降低50%+]
+        F --> G2[规范符合率≥95%]
+        F --> G3[代码质量统一]
+    end
     
-    D --> D1[Cursor]
-    D --> D2[iFlyCode]
-    D --> D3[其他工具]
-    
-    D1 --> E[开发实施]
-    D2 --> E
-    D3 --> E
-    
-    E --> E1[Spec驱动开发<br/>规划 → 实施 → 归档]
-    E --> E2[实时规范检查]
-    
-    E1 --> F[代码质量保障]
-    E2 --> F
-    
-    F --> G1[返工率降低50%+]
-    F --> G2[规范符合率≥95%]
-    F --> G3[代码质量统一]
-    
+    style 规范管理层 fill:#e6f7ff,stroke:#1890ff,stroke-width:2px
+    style 规范注入层 fill:#f6ffed,stroke:#52c41a,stroke-width:2px
+    style 开发实施层 fill:#fff7e6,stroke:#fa8c16,stroke-width:2px
+    style 质量保障层 fill:#f9f0ff,stroke:#722ed1,stroke-width:2px
     style A fill:#1890ff,stroke:#0050b3,stroke-width:2px,color:#fff
     style B fill:#722ed1,stroke:#531dab,stroke-width:2px,color:#fff
-    style C fill:#fa8c16,stroke:#d46b08,stroke-width:2px,color:#fff
-    style E fill:#52c41a,stroke:#389e0d,stroke-width:2px,color:#fff
-    style F fill:#f0f7ff,stroke:#1890ff,stroke-width:2px
-    style G1 fill:#e6f7ff,stroke:#1890ff,stroke-width:1px
-    style G2 fill:#e6f7ff,stroke:#1890ff,stroke-width:1px
-    style G3 fill:#e6f7ff,stroke:#1890ff,stroke-width:1px
+    style C fill:#52c41a,stroke:#389e0d,stroke-width:2px,color:#fff
+    style E fill:#fa8c16,stroke:#d46b08,stroke-width:2px,color:#fff
+    style F fill:#722ed1,stroke:#531dab,stroke-width:2px,color:#fff
 ```
 
 **三、成果展示**：
@@ -439,7 +447,7 @@ flowchart TD
 - **代码质量统一**：不再依赖个人水平，团队统一标准，质量可控
 
 **视觉元素**：
-- 流程图：展示从规范制定到开发实施的完整流程
+- 方案架构图：展示从规范制定到开发实施的完整架构
 - 成果数据：返工率降低50%+、规范符合率≥95%等关键指标
 
 **话术建议**：
@@ -457,7 +465,7 @@ flowchart TD
 **内容要点**：
 - **问题**：个人资产无法沉淀，人员流动导致知识、规范、经验流失
 - **方案介绍**：通过云端协同，实现团队知识、规范、经验的共享与复用，围绕团队统一的研发知识库和可复用的AI资产，结合团队统一的自定义规范流程，显著提升团队代码生成的一致性
-- **流程图**：个人本地上下文 → 团队上下文增强（知识、规范、经验共享） → 应用成效
+- **方案架构**：个人本地上下文 → 团队上下文增强（知识、规范、经验共享） → 应用成效
 - **成果展示**：团队协同编程成效提升30%，团队知识、规范、经验即时可用
 
 **详细内容**：
@@ -468,56 +476,53 @@ flowchart TD
 - **团队经验共享与复用**：研发知识库、自定义助手、提词模版、工具、自定义智能体等AI资产和经验，通过云端协同实现经验共享和复用
 - **团队上下文增强**：将个人本地上下文（代码库、提词、文档）与团队全域的上下文感知能力结合，通过云端协同实现团队知识、规范、经验的共享与复用，增强个人使用AI工具的效果
 
-**二、流程图**：
+**二、方案架构**：
 
 ```mermaid
 flowchart TD
-    A[个人本地上下文] --> A1[代码库]
-    A --> A2[提词]
-    A --> A3[文档]
+    subgraph 个人本地层["个人本地层"]
+        A[个人本地上下文]
+        A1[代码库]
+        A2[提词]
+        A3[文档]
+        A --> A1
+        A --> A2
+        A --> A3
+    end
     
-    A1 --> B[团队上下文增强<br/>团队编码助手]
-    A2 --> B
-    A3 --> B
+    subgraph 云端协同层["云端协同层<br/>团队编码助手"]
+        B[团队上下文增强]
+        A1 --> B
+        A2 --> B
+        A3 --> B
+        C[团队全域上下文感知]
+        B --> C
+    end
     
-    B --> C[团队全域的上下文感知能力]
+    subgraph 团队资产层["团队资产层"]
+        D1[团队知识库<br/>需求、API、编码规范、<br/>代码库、项目WIKI]
+        D2[AI资产<br/>研发知识库、编码规范、<br/>自定义助手、提词模版、<br/>工具、自定义智能体]
+        C --> D1
+        C --> D2
+    end
     
-    C --> C1[代码库]
-    C --> C2[编码规范]
-    C --> C3[提词]
-    C --> C4[API]
-    C --> C5[项目WIKI]
-    C --> C6[工具]
-    C --> C7[文档]
-    C --> C8[需求]
+    subgraph 应用成效层["应用成效层"]
+        E[应用成效]
+        D1 --> E
+        D2 --> E
+        E --> E1[团队协同编程成效<br/>同比AI个人工具提升30%]
+        E --> E2[团队统一的规范流程<br/>让每个团队自定义合适的工作流]
+        E --> E3[团队的AI知识资产<br/>即时可用]
+    end
     
-    C1 --> D[来源：团队统一的研发知识库<br/>+ 团队可复用的AI资产]
-    C2 --> D
-    C3 --> D
-    C4 --> D
-    C5 --> D
-    C6 --> D
-    C7 --> D
-    C8 --> D
-    
-    D --> D1[团队知识库<br/>需求、API、编码规范、<br/>代码库、项目WIKI]
-    D --> D2[AI资产<br/>研发知识库、编码规范、<br/>自定义助手、提词模版、<br/>工具、自定义智能体]
-    
-    D1 --> E[应用成效]
-    D2 --> E
-    
-    E --> E1[团队协同编程成效<br/>同比AI个人工具提升30%]
-    E --> E2[团队统一的规范流程<br/>让每个团队自定义合适的工作流]
-    E --> E3[团队的AI知识资产<br/>即时可用]
-    
+    style 个人本地层 fill:#e6f7ff,stroke:#1890ff,stroke-width:2px
+    style 云端协同层 fill:#f6ffed,stroke:#52c41a,stroke-width:2px
+    style 团队资产层 fill:#fff7e6,stroke:#fa8c16,stroke-width:2px
+    style 应用成效层 fill:#f9f0ff,stroke:#722ed1,stroke-width:2px
     style A fill:#1890ff,stroke:#0050b3,stroke-width:2px,color:#fff
-    style B fill:#722ed1,stroke:#531dab,stroke-width:2px,color:#fff
+    style B fill:#52c41a,stroke:#389e0d,stroke-width:2px,color:#fff
     style C fill:#fa8c16,stroke:#d46b08,stroke-width:2px,color:#fff
-    style D fill:#52c41a,stroke:#389e0d,stroke-width:2px,color:#fff
-    style E fill:#f0f7ff,stroke:#1890ff,stroke-width:2px
-    style E1 fill:#e6f7ff,stroke:#1890ff,stroke-width:1px
-    style E2 fill:#e6f7ff,stroke:#1890ff,stroke-width:1px
-    style E3 fill:#e6f7ff,stroke:#1890ff,stroke-width:1px
+    style E fill:#722ed1,stroke:#531dab,stroke-width:2px,color:#fff
 ```
 
 **三、成果展示**：
@@ -526,8 +531,7 @@ flowchart TD
 - **个人使用AI工具下限提升**：通过团队上下文增强，提升个人使用AI工具的下限，让每个团队成员都能享受到团队最佳实践
 
 **视觉元素**：
-- 流程图：展示从个人本地上下文到团队上下文增强再到应用成效的完整流程
-- 架构图：个人本地上下文 → 团队上下文增强 → 应用成效
+- 方案架构图：展示从个人本地上下文到团队上下文增强再到应用成效的完整架构
 
 **话术建议**：
 > "针对资产流失难题，团队编码助手带来云端协同实现团队知识、规范、经验共享与复用的解决方案。"
@@ -546,7 +550,7 @@ flowchart TD
 **内容要点**：
 - **问题**：多工具、多模型混用，成本管理失控
 - **方案介绍**：团队编码助手通过模型网关统一接入多个模型，智能调度根据任务类型和成本预算自动选择最优模型，Token实时追踪和预算告警实现成本可控
-- **流程图**：多模型接入 → 智能调度 → 成本管理
+- **方案架构**：多模型接入 → 智能调度 → 成本管理
 - **成果展示**：成本降低30%+，预算可控
 
 **详细内容**：
@@ -556,50 +560,90 @@ flowchart TD
 - **智能调度**：Auto模型策略根据任务类型、成本预算、响应速度自动选择最优模型，智能降级主模型不可用时自动切换到备用模型，负载均衡优化模型资源利用
 - **成本管理**：Token实时追踪精确统计每次请求的Token消耗，成本计算基于各模型的定价实时计算API调用成本，预算告警设置预算阈值达到限额时自动告警或限流，成本优化建议分析使用模式推荐更经济的模型选择方案
 
-**二、流程图**：
+**二、方案架构**：
 
 ```mermaid
 flowchart TD
-    A[多模型接入] --> B[模型网关<br/>SparkGateway]
+    subgraph 模型接入层["模型接入层"]
+        A[多模型接入]
+        A1[星火]
+        A2[DeepSeek]
+        A3[Qwen]
+        A4[Claude]
+        A5[GPT]
+        A --> A1
+        A --> A2
+        A --> A3
+        A --> A4
+        A --> A5
+    end
     
-    B --> B1[统一接入<br/>星火、DeepSeek、Qwen、<br/>Claude、GPT等]
-    B --> B2[协议转换<br/>统一API格式]
-    B --> B3[OpenAI兼容<br/>无缝迁移]
+    subgraph 模型网关层["模型网关层<br/>SparkGateway"]
+        B[模型网关]
+        B1[统一接入]
+        B2[协议转换<br/>统一API格式]
+        B3[OpenAI兼容<br/>无缝迁移]
+        A1 --> B
+        A2 --> B
+        A3 --> B
+        A4 --> B
+        A5 --> B
+        B --> B1
+        B --> B2
+        B --> B3
+    end
     
-    B1 --> C[智能调度]
-    B2 --> C
-    B3 --> C
+    subgraph 智能调度层["智能调度层"]
+        C[智能调度]
+        C1[Auto模型策略<br/>根据任务类型、成本预算、<br/>响应速度自动选择]
+        C2[智能降级<br/>主模型不可用时自动切换]
+        C3[负载均衡<br/>优化模型资源利用]
+        B1 --> C
+        B2 --> C
+        B3 --> C
+        C --> C1
+        C --> C2
+        C --> C3
+    end
     
-    C --> C1[Auto模型策略<br/>根据任务类型、成本预算、<br/>响应速度自动选择]
-    C --> C2[智能降级<br/>主模型不可用时自动切换]
-    C --> C3[负载均衡<br/>优化模型资源利用]
+    subgraph 成本管理层["成本管理层"]
+        D[成本管理]
+        D1[Token实时追踪]
+        D2[成本计算]
+        D3[预算告警]
+        D4[成本优化建议]
+        C1 --> D
+        C2 --> D
+        C3 --> D
+        D --> D1
+        D --> D2
+        D --> D3
+        D --> D4
+    end
     
-    C1 --> D[成本管理]
-    C2 --> D
-    C3 --> D
+    subgraph 成本控制层["成本控制层"]
+        E[成本可控]
+        E1[成本降低30%+]
+        E2[预算可控]
+        E3[成本优化]
+        D1 --> E
+        D2 --> E
+        D3 --> E
+        D4 --> E
+        E --> E1
+        E --> E2
+        E --> E3
+    end
     
-    D --> D1[Token实时追踪]
-    D --> D2[成本计算]
-    D --> D3[预算告警]
-    D --> D4[成本优化建议]
-    
-    D1 --> E[成本可控]
-    D2 --> E
-    D3 --> E
-    D4 --> E
-    
-    E --> E1[成本降低30%+]
-    E --> E2[预算可控]
-    E --> E3[成本优化]
-    
-    style A fill:#1890ff,stroke:#0050b3,stroke-width:2px,color:#fff
-    style B fill:#722ed1,stroke:#531dab,stroke-width:2px,color:#fff
+    style 模型接入层 fill:#e6f7ff,stroke:#1890ff,stroke-width:2px
+    style 模型网关层 fill:#f6ffed,stroke:#52c41a,stroke-width:2px
+    style 智能调度层 fill:#fff7e6,stroke:#fa8c16,stroke-width:2px
+    style 成本管理层 fill:#f9f0ff,stroke:#722ed1,stroke-width:2px
+    style 成本控制层 fill:#fff1f0,stroke:#f5222d,stroke-width:2px
+    style B fill:#52c41a,stroke:#389e0d,stroke-width:2px,color:#fff
     style C fill:#fa8c16,stroke:#d46b08,stroke-width:2px,color:#fff
-    style D fill:#52c41a,stroke:#389e0d,stroke-width:2px,color:#fff
-    style E fill:#f0f7ff,stroke:#1890ff,stroke-width:2px
-    style E1 fill:#e6f7ff,stroke:#1890ff,stroke-width:1px
-    style E2 fill:#fff7e6,stroke:#fa8c16,stroke-width:1px
-    style E3 fill:#f6ffed,stroke:#52c41a,stroke-width:1px
+    style D fill:#722ed1,stroke:#531dab,stroke-width:2px,color:#fff
+    style E fill:#f5222d,stroke:#cf1322,stroke-width:2px,color:#fff
 ```
 
 **三、成果展示**：
@@ -608,7 +652,7 @@ flowchart TD
 - **成本优化**：分析使用模式，推荐更经济的模型选择方案，持续优化成本
 
 **视觉元素**：
-- 流程图：展示从多模型接入到智能调度再到成本管理的完整流程
+- 方案架构图：展示从多模型接入到智能调度再到成本管理的完整架构
 - 成果数据：成本降低30%+、预算可控等关键指标
 
 **话术建议**：
@@ -626,7 +670,7 @@ flowchart TD
 **内容要点**：
 - **问题**：Token消耗高、成本不可控，所有任务都使用大模型导致成本居高不下
 - **方案介绍**：团队编码助手通过智能路由策略，根据任务类型（需求分析、设计、计划、实施、代码生成、优化等）智能路由到效果和效率最佳的模型，使用大模型+专有模型组合策略平衡效果、速度和成本
-- **流程图**：任务类型识别 → 智能路由策略 → 模型选择（大模型+专有模型组合） → 效果速度成本对比
+- **方案架构**：任务类型识别 → 智能路由策略 → 模型选择（大模型+专有模型组合） → 效果速度成本对比
 - **成果展示**：Token消耗降低30%+，成本显著降低，效果和速度双重保证
 
 **详细内容**：
@@ -637,38 +681,67 @@ flowchart TD
 - **大模型+专有模型组合**：通过大模型+专有模型组合策略，既保证了复杂任务的效果，又通过专有模型在专一场景下实现效果好、速度快、成本低的平衡，精准匹配任务需求
 - **效果速度成本平衡**：根据任务复杂度、成本预算、响应速度等因素，自动选择最优模型，实现效果、速度和成本的最优平衡
 
-**二、流程图**：
+**二、方案架构**：
 
 ```mermaid
 flowchart TD
-    A[任务类型识别] --> B{任务复杂度判断}
-    B -->|复杂任务| C[需求分析、设计、计划]
-    B -->|专一场景任务| D[实施、代码生成、优化]
+    subgraph 任务识别层["任务识别层"]
+        A[任务类型识别]
+        A1[需求分析]
+        A2[设计]
+        A3[计划]
+        A4[实施]
+        A5[代码生成]
+        A6[优化]
+        A --> A1
+        A --> A2
+        A --> A3
+        A --> A4
+        A --> A5
+        A --> A6
+    end
     
-    C --> E[智能路由策略]
-    D --> E
+    subgraph 路由决策层["路由决策层"]
+        B{任务复杂度判断}
+        A1 --> B
+        A2 --> B
+        A3 --> B
+        A4 --> B
+        A5 --> B
+        A6 --> B
+        B -->|复杂任务| C[需求分析、设计、计划]
+        B -->|专一场景任务| D[实施、代码生成、优化]
+    end
     
-    E --> F{路由决策}
-    F -->|复杂任务| G[效果好的大模型<br/>星火、GPT-4、Claude等<br/>保证效果]
-    F -->|专一场景任务| H[专有模型<br/>星火代码模型等<br/>效果好、场景专一、速度快<br/>平衡效果、速度和成本]
+    subgraph 模型选择层["模型选择层"]
+        E[智能路由策略]
+        C --> E
+        D --> E
+        E --> F{路由决策}
+        F -->|复杂任务| G[效果好的大模型<br/>星火、GPT-4、Claude等<br/>保证效果]
+        F -->|专一场景任务| H[专有模型<br/>星火代码模型等<br/>效果好、场景专一、速度快<br/>平衡效果、速度和成本]
+        G --> I[大模型+专有模型组合]
+        H --> I
+    end
     
-    G --> I[模型选择<br/>大模型+专有模型组合]
-    H --> I
+    subgraph 效果评估层["效果评估层"]
+        J[效果速度成本对比]
+        I --> J
+        J --> K[Token消耗降低30%+]
+        J --> L[成本显著降低]
+        J --> M[效果和速度双重保证]
+    end
     
-    I --> J[效果速度成本对比]
-    J --> K[Token消耗降低30%+]
-    J --> L[成本显著降低]
-    J --> M[效果和速度双重保证]
-    
+    style 任务识别层 fill:#e6f7ff,stroke:#1890ff,stroke-width:2px
+    style 路由决策层 fill:#f6ffed,stroke:#52c41a,stroke-width:2px
+    style 模型选择层 fill:#fff7e6,stroke:#fa8c16,stroke-width:2px
+    style 效果评估层 fill:#f9f0ff,stroke:#722ed1,stroke-width:2px
     style A fill:#1890ff,stroke:#0050b3,stroke-width:2px,color:#fff
-    style E fill:#722ed1,stroke:#531dab,stroke-width:2px,color:#fff
+    style E fill:#52c41a,stroke:#389e0d,stroke-width:2px,color:#fff
     style G fill:#fa8c16,stroke:#d46b08,stroke-width:2px,color:#fff
     style H fill:#13c2c2,stroke:#08979c,stroke-width:2px,color:#fff
-    style I fill:#52c41a,stroke:#389e0d,stroke-width:2px,color:#fff
-    style J fill:#f0f7ff,stroke:#1890ff,stroke-width:2px
-    style K fill:#e6f7ff,stroke:#1890ff,stroke-width:1px
-    style L fill:#fff7e6,stroke:#fa8c16,stroke-width:1px
-    style M fill:#f6ffed,stroke:#52c41a,stroke-width:1px
+    style I fill:#722ed1,stroke:#531dab,stroke-width:2px,color:#fff
+    style J fill:#f5222d,stroke:#cf1322,stroke-width:2px,color:#fff
 ```
 
 **三、成果展示**：
@@ -677,7 +750,7 @@ flowchart TD
 - **效果和速度双重保证**：复杂任务使用大模型保证效果，专一场景任务使用专有模型，效果好、场景专一、速度快，在降低成本的同时保证了AI研发效果和响应速度
 
 **视觉元素**：
-- 流程图：展示从任务类型识别到智能路由再到模型选择和效果速度成本对比的完整流程
+- 方案架构图：展示从任务类型识别到智能路由再到模型选择和效果速度成本对比的完整架构
 - 成果数据：Token消耗降低30%+、成本显著降低、效果和速度双重保证等关键指标
 - 路由策略可视化：展示不同任务类型的模型路由策略和效果速度成本对比
 
