@@ -33,7 +33,7 @@ graph LR
         Res2["<b>知识库⭐</b><br/>━━━━━━<br/>• AI 框架知识库<br/>• 代码 Wiki<br/>• 向量库"]
         Res3["<b>AI 规范</b><br/>━━━━━━<br/>• Prompt 规范<br/>• RAG 规范<br/>• Agent 规范"]
         Res4["<b>技能库</b><br/>━━━━━━<br/>• Prompt 技能<br/>• RAG 技能<br/>• Agent 技能"]
-        Res5["<b>工作流库</b><br/>━━━━━━<br/>• RAG 工作流<br/>• Agent 工作流<br/>• 混合工作流"]
+        Res5["<b>工作流库</b><br/>━━━━━━<br/>• Prompt 开发流程<br/>• RAG 开发流程<br/>• Agent 开发流程"]
         Res6["<b>工具库</b><br/>━━━━━━<br/>• MCP Tools<br/>• Custom Tools<br/>• Tool Schema"]
         Res7["<b>评估数据</b><br/>━━━━━━<br/>• 测试数据集<br/>• 标准答案<br/>• 评估指标"]
         
